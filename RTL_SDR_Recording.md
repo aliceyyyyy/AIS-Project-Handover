@@ -113,15 +113,6 @@
 CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表示兩頻道共用的演算法。
 
 ```mermaid
-%%{init: {
-  'theme': 'base',
-  'themeVariables': {
-    'primaryColor': '#ffffff',
-    'primaryBorderColor': '#000000',
-    'primaryTextColor': '#000000',
-    'lineColor': '#000000'
-  }
-}}%%
 flowchart TD
     A[/RTL-SDR IQ Data/]
     A --> B["Complex Mixing 
@@ -146,6 +137,7 @@ flowchart TD
 
     classDef io fill:#e1f5fe,stroke:#0288d1
     class C,D,E,F,G,H,I,J io;
+    classDef default fill:#ffffff,stroke:#000000,color:#000000
 ```
 
 > 於檔案 ?? 另外詳細說明，這個稱為 Flag-Based 的演算法。
