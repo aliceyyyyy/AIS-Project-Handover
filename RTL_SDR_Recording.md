@@ -111,35 +111,7 @@
 ## 5. 訊號處理流程
 
 CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表示兩頻道共用的演算法。
-
-```mermaid
-flowchart TD
-    A[/RTL-SDR IQ Data/]
-    A --> B["Complex Mixing 
-    (±25 kHz)"]
-    B --> C["Low-Pass Filter 
-    (12 kHz)"]
-    C --> D["Resampling 
-    (48 kHz)"]
-    D --> E["FM Discriminator"]
-    E --> F["Moving Average 
-    (5 samples)"]
-    F --> G["Symbol Sampling 
-    (5 phases)"]
-    G --> H["Hard Decision 
-    (threshold = 0)"]
-    H --> I["NRZI Decoding"]
-    I --> J["HDLC Flag Detection"]
-    J --> K["Bit De-stuffing"]
-    K --> L["CRC Check"]
-    L --> M["AIS Message Parsing"]
-    M --> N[/Packet Logging & Display/]
-
-    classDef io fill:#e1f5fe,stroke:#0288d1
-    class C,D,E,F,G,H,I,J io;
-    classDef default fill:#ffffff,stroke:#000000,color:#000000
-```
-
+![訊號處理流程圖](./mm_RTL_SDR_Recording.svg)
 > 於檔案 ?? 另外詳細說明，這個稱為 Flag-Based 的演算法。
 
 ## 6. 交接注意事項
