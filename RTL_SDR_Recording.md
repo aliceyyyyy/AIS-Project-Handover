@@ -74,7 +74,7 @@
 - Sampling Rate：2 MHz
 - Center Frequency：162 MHz
 - 用途：後續離線解碼、頻譜分析及訊號處理
-- 資料量：約 16 MB/s = Sampling Rate × (4+4 bytes/s)
+- 資料量：約 16 MB/s = Sampling Rate × (4+4 bytes/sample)
 
 ### JSON — Metadata
 
