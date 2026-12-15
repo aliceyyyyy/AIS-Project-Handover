@@ -111,7 +111,10 @@
 ## 5. 訊號處理流程
 
 CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表示兩頻道共用的演算法。
-![訊號處理流程圖](./mm_RTL_SDR_Recording.png)
+<p align="center">
+<img src="./mm_RTL_SDR_Recording.png" alt="訊號處理流程圖" width="180" />
+</p>
+
 > 於檔案 ?? 另外詳細說明，這個稱為 Flag-Based 的演算法。
 
 ## 6. 交接注意事項
