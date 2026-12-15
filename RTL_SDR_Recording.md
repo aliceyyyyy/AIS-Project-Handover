@@ -9,6 +9,7 @@
 | 使用平台 | RTL-SDR |
 | 開發環境 | MATLAB |
 | 解碼方法 | Flag-Based |
+| 原始檔案位置 | \EXP_0821\5_IQrecord_RTLSDR_Zed9361_newver\EXP_Source |
 
 ## 2. 程式功能
 
