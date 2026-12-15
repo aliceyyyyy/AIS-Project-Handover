@@ -114,6 +114,7 @@ CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表�
 
 ```mermaid
 flowchart TD
+    A[/RTL-SDR IQ Data/]
 ```
 
 > 於檔案 ?? 另外詳細說明，這個稱為 Flag-Based 的演算法。
