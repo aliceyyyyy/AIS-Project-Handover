@@ -113,6 +113,15 @@
 CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表示兩頻道共用的演算法。
 
 ```mermaid
+%%{init: {
+  'theme': 'base',
+  'themeVariables': {
+    'primaryColor': '#ffffff',
+    'primaryBorderColor': '#000000',
+    'primaryTextColor': '#000000',
+    'lineColor': '#000000'
+  }
+}}%%
 flowchart TD
     A[/RTL-SDR IQ Data/]
     A --> B["Complex Mixing 
