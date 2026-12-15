@@ -103,11 +103,11 @@
 
 ### PNG — Average PSD
 
-- 使用 Welch's Method 計算平均 PSD。
-- 每次讀取 0.5 秒 IQ Data。
+- 使用 Welch's Method 計算平均 PSD
+- 每次讀取 0.5 秒 IQ Data
 - NFFT：2048
 - Overlap：50%（100% × 相鄰區段重疊的取樣點數 / Hamming Window 長度）
-- 標示 AIS CH1（161.975 MHz）及 CH2（162.025 MHz）。
+- 標示 AIS CH1（161.975 MHz）及 CH2（162.025 MHz）
 
 ## 5. 訊號處理流程
 
