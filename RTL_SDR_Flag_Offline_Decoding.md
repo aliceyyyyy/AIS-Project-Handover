@@ -125,7 +125,7 @@ CH1 與 CH2 各自混頻至基頻，再執行同一套解碼流程。這裡的�
 
 三支程式共用 `standalone_ais_playback_ver4` 的 Flag-Based 解碼核心，也都保留基本的 `ais_playback_log_*.csv`。**PacketCSV 和 Map 是不同用途的分支，不是後者完整取代前者。**
 
-| 原檔名 | 新檔名 | 主要差異與用途 |
+| 舊檔名 | 新檔名 | 主要差異與用途 |
 | --- | --- | --- |
 | `_center_dashboardCH.m` | `RTLSDR_Flag_Decoder_v4_Base.m` | 基礎重播版。顯示船舶資訊與地圖，並在重播後繪製 Welch 平均 PSD；沒有詳細 CRC PASS 封包 CSV。 |
 | `_center_dashboardCH_withCSV.m` | `RTLSDR_Flag_Decoder_v4_PacketCSV.m` | **本文件的主版本。** 新增詳細 CRC PASS 封包 CSV 和雙頻道統計，保留地圖，但移除 PSD 繪圖。適合做封包比對與實驗統計。 |
