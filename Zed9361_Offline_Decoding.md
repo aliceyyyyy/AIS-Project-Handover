@@ -119,3 +119,16 @@ CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表�
 - **重跑與命名：** 同一輸入檔名和頻道會寫入相同的 CSV 檔名。若調整同步參數，也請同步修改 `csv_filename` 中寫死的 `peak_threshold` & `min_distance` 標記（目前以 00 表示），以免誤標或覆蓋結果。
 
 - **記憶體用量：** 程式一次讀入整份 BIN，並保留多個中間陣列；處理長錄製檔前，建議先用短檔確認設定及輸出。
+
+## 7. 歷史版本與功能差異
+
+Zed9361 的 Correlation-Based 解碼程式由最初的 Payload 擷取，逐步加入 CRC 驗證、CSV 匯出及同步峰值搜尋調整。
+
+| 版本 | 舊檔名 | 新檔名 | 主要差異 |
+| --- | --- | --- | --- |
+| v1 | `decode_Zedboard.m` | `Zed9361_Corr_Decoder_v1.m` | 建立訓練序列同步及 Payload 擷取流程。去除填充位元後會移除 16-bit FCS，但**不驗證 CRC**；顯示「解碼成功」不等於 CRC 通過。 |
+| v2 | `decode_Zedboard_ver2.m` | `Zed9361_Corr_Decoder_v2_CRC.m` | 新增 **184-bit 長度檢查**（168-bit Payload + 16-bit FCS）、CRC 驗證與解碼統計。另可繪製解調波形、相關峰值及取樣點，適合除錯。 |
+| v3 | `decode_Zedboard_ver2_withCSV.m` | `Zed9361_Corr_Decoder_v3_CSV.m` | 保留 v2 的解碼核心，新增 CRC PASS 封包的欄位解析與 CSV 匯出，包含 `Time_s`、`MMSI` 和 `PayloadHex`。移除解調及同步繪圖。 |
+| v4 | `ZZ_change_peak.m` | `Zed9361_Corr_Decoder_v4_PeakSearch.m` | 保留 v3 的長度檢查、CRC 驗證和 CSV 匯出。將同步峰值門檻由全段最大相關值的 60% 改成 `0`，最小峰距由 1500 samples 改成 `0`，並新增取樣起點的索引邊界檢查。 |
+
+**版本選用：** 日常離線解碼與 CSV 匯出使用 **v4**；需要查看同步波形或取樣點時，可參考 **v2**。若要比較 **v3 與 v4 的同步設定**，請使用同一份 IQ 檔和同一頻道，並比較 CRC 通過且去重後的封包數，而不只看同步候選數。
