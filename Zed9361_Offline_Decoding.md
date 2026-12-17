@@ -101,7 +101,7 @@ CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表�
 - 上一個敘述也是影響解碼成效的重點，應再做更多實驗來改善做法。
 
 <p align="center">
-<img src="./.png" alt="訊號處理流程圖" width="180" />
+<img src="./mm_Zed9361_Offline_Decoding.png" alt="訊號處理流程圖" width="180" />
 </p>
 
 > 於檔案 ?? 另外詳細說明，這個稱為 Corr-Based 的演算法。
