@@ -86,7 +86,7 @@
 
 ## 7. 歷史版本與功能差異
 
-| 版本 | 原檔名 | 新檔名 | 主要差異 |
+| 版本 | 舊檔名 | 新檔名 | 主要差異 |
 | --- | --- | --- | --- |
 | v1 | `RTLSDR_and_Zedboard.m` | `RTLSDR_Zed9361_PSD_Compare_v1.m` | 頻譜檢查版。顯示 RTL-SDR 全頻寬、RTL-SDR ±240 kHz 放大圖，以及 Zed9361 全頻寬圖。兩台都用 `NFFT = 2048`，三幅圖共用 Y 軸範圍。 |
 | v2 | `RTLSDR_and_Zedboard_for_poster.m` | `RTLSDR_Zed9361_PSD_Compare_v2_Poster.m` | 本文件的主版本。改成兩張子圖，聚焦同一 AIS 頻段；分別設定 `NFFT` 以取得接近的頻率格點間距，並讓兩張圖各自設定 Y 軸。用於海報 Figure 4。 |
