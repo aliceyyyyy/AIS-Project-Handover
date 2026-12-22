@@ -103,8 +103,6 @@ CH1 與 CH2 各自混頻至基頻，再執行同一套解碼流程。這裡的�
 <img src="./mm_RTL_SDR_Recording_and_Decoding.png" alt="訊號處理流程圖" width="180" />
 </p>
 
-> 於檔案 ?? 另外詳細說明，這個稱為 Flag-Based 的演算法。
-
 ## 6. 交接注意事項
 
 - **時間欄位不要混用：** RSSI／SNR 紀錄中的 `Time` 是電腦重播時間；詳細封包 CSV 的 `Time_s` 才是依錄製檔的取樣位置估算的相對時間。與 Corr 版比對時，也要注意 Corr 版記的是相關峰值位置。
