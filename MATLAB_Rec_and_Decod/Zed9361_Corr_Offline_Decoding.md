@@ -132,3 +132,22 @@ Zed9361 的 Correlation-Based 解碼程式由最初的 Payload 擷取，逐步�
 | v4 | `ZZ_change_peak.m` | `Zed9361_Corr_Decoder_v4_PeakSearch.m` | 保留 v3 的長度檢查、CRC 驗證和 CSV 匯出。將同步峰值門檻由全段最大相關值的 60% 改成 `0`，最小峰距由 1500 samples 改成 `0`，並新增取樣起點的索引邊界檢查。 |
 
 **版本選用：** 日常離線解碼與 CSV 匯出使用 **v4**；需要查看同步波形或取樣點時，可參考 **v2**。若要比較 **v3 與 v4 的同步設定**，請使用同一份 IQ 檔和同一頻道，並比較 CRC 通過且去重後的封包數，而不只看同步候選數。
+
+## 8. 補充：CLPF & LPF_mix 濾波器
+推測 CLPF 應該是通道濾波器，負責擋掉頻帶外的干擾，確保混頻器收到乾淨的 IF 訊號。考慮降頻前 IF frequency = 25 kHz 且 channel bandwidth = 25 kHz，CLPF 截止頻率要大於 37.5 kHz。
+
+LPF 應該是抗混疊濾波器，負責消除混頻倍頻成分（50 kHz），並作為抗混疊濾波器保護降採樣的過程。降頻後現在中心頻率應該是 0 Hz，訊號接著要取樣率降到 96 kHz，因此根據奈奎斯特理論，訊號的最高頻率就絕對不能超過 48 kHz，否則會產生混疊。因此 LPF 截止頻率要小於 48 kHz，且不用太大因為 GMSK 訊號主要能量會集中在 4.8 kHz 以內，且 channel bandwidth = 25 kHz，LPF 截止頻率要大於 12.5 kHz（或約小於應該都安全）。
+
+利用 MATLAB 中的 fvtool 可以檢視濾波器的截止頻率。
+```matlab
+% 呼叫 fvtool 看濾波器
+load('CLPF.mat');
+fvtool(CLPF, 1);   % 參數 1 代表這是一個 FIR 濾波器 (分母為 1)，檢視 CLPF (通道濾波器)
+title('CLPF (Channel Filter) Frequency Response');
+fvtool(LPF_mix, 1);   % 檢視 LPF_mix (抗混疊 / 倍頻濾波器)
+title('LPF_mix (Anti-aliasing Filter) Frequency Response');
+```
+上圖 CLPF 截止頻率約為 0.23 * 480k/2 = 55.2 kHz，下圖 LPF_mix 截止頻率約為 0.05 * 480k/2 = 12 kHz。
+<p align="center">
+<img src="./CLPF_and_LPFmix.png" alt="濾波器響應" width="540" />
+</p>
