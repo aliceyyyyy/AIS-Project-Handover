@@ -104,8 +104,6 @@ CH1 與 CH2 分別進行混頻及後續解碼處理，圖中以單一流程表�
 <img src="./mm_Zed9361_Offline_Decoding.png" alt="訊號處理流程圖" width="360" />
 </p>
 
-> 於檔案 ?? 另外詳細說明，這個稱為 Corr-Based 的演算法。
-
 ## 6. 交接注意事項
 
 - **長度限制：** 去除填充位元後必須剛好有 184 bits（168-bit Payload + 16-bit FCS），並且開始與結束旗標都必須落在候選擷取範圍內。此程式不是通用的可變長度 AIS Decoder。
